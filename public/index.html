@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agent Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <i class="fa-solid fa-robot brand-icon"></i>
+        <span class="brand-name">agent console</span>
+      </div>
+      <div class="model-tag"><i class="fa-solid fa-bolt"></i> gemini-2.0-flash</div>
+      <button id="resetBtn" class="reset-btn" title="Clear conversation"><i class="fa-solid fa-rotate-left"></i> reset</button>
+    </header>
+
+    <main class="layout">
+      <section class="chat-panel">
+        <div id="messages" class="messages">
+          <div class="msg msg-agent">
+            <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+            <div class="msg-content">
+              <div class="msg-role">agent</div>
+              <div class="msg-body">Ask me something — try a calculation, or anything else. Watch the trace panel on the right when I decide to use a tool.</div>
+            </div>
+          </div>
+        </div>
+        <form id="chatForm" class="composer">
+          <input id="input" type="text" placeholder="Type a message…" autocomplete="off" />
+          <button type="submit"><i class="fa-solid fa-paper-plane"></i> send</button>
+        </form>
+      </section>
+
+      <aside class="trace-panel">
+        <div class="trace-header">
+          <i class="fa-solid fa-terminal"></i> <span class="eyebrow">01</span> tool trace
+        </div>
+        <div id="trace" class="trace-log">
+          <div class="trace-empty">No tool calls yet. This panel fills in the moment the model decides it needs a tool instead of answering directly.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

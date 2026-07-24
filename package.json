@@ -1,0 +1,16 @@
+{
+  "name": "first-ai-agent",
+  "version": "1.0.0",
+  "description": "A simple AI agent: LLM-powered chatbot with a calculator tool",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "web": "node server.js"
+  },
+  "dependencies": {
+    "openai": "^4.68.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  }
+}
